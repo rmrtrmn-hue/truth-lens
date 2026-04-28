@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Metadata for app users including their usage counts.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "usageCount": { "type": "integer" },
+        "tier": { "type": "string", "enum": ["free", "pro"] },
+        "lastActive": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "usageCount", "tier"]
+    },
+    "Verification": {
+      "title": "Fact Check Verification",
+      "description": "Record of a fact check performed by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sourceType": { "type": "string" },
+        "input": { "type": "string" },
+        "verdict": { "type": "string" },
+        "result": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sourceType", "verdict", "timestamp"]
+    },
+    "Admin": {
+      "title": "App Administrator",
+      "description": "Identifier for users with administrative privileges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" }
+      },
+      "required": ["uid"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and usage data"
+    },
+    "/admins/{adminId}": {
+      "schema": "Admin",
+      "description": "List of administrative users"
+    },
+    "/verifications/{verificationId}": {
+      "schema": "Verification",
+      "description": "History of fact check verifications"
+    }
+  }
+}

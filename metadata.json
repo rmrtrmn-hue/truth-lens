@@ -1,0 +1,6 @@
+{
+  "name": "Truth Lens",
+  "description": "Truth Lens: Multi-source fact-checker that verifies text, images, PDFs, and URLs using AI with real-time web grounding.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
